@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="generator-container fade-in-up auth-card">
+    <div class="generator-header">
+        <div class="icon-wrapper">
+            <i class="fas fa-user-astronaut"></i>
+        </div>
+        <h2>Welcome Back</h2>
+        <p>Login to access your creative studio.</p>
+    </div>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <div class="flash-messages">
+        {% for category, message in messages %}
+          <div class="alert alert-{{ category }}">
+              <i class="fas fa-exclamation-circle"></i> {{ message }}
+          </div>
+        {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+
+    <form action="{{ url_for('login') }}" method="POST">
+        <div class="input-area">
+            
+            <div class="auth-input-group">
+                <i class="fas fa-user input-icon"></i>
+                <input type="text" name="username" placeholder="Username" required autocomplete="off">
+            </div>
+            
+            <div class="auth-input-group">
+                <i class="fas fa-lock input-icon"></i>
+                <input type="password" name="password" placeholder="Password" required>
+            </div>
+            
+            <button type="submit" class="btn-generate full-width">
+                <span>Login Securely</span> <i class="fas fa-arrow-right"></i>
+            </button>
+        </div>
+    </form>
+    
+    <div class="auth-footer">
+        <p>New here? <a href="{{ url_for('register') }}" class="link-highlight">Create an account</a></p>
+    </div>
+</div>
+{% endblock %}

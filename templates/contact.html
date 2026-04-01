@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="about-container fade-in-up">
+    <div class="about-header">
+        <h2><i class="fas fa-lightbulb"></i> About The Project</h2>
+        <p class="subtitle">Text and Image-to-Video Generation using Generative AI</p>
+    </div>
+
+    <div class="project-details">
+        <div class="detail-card">
+            <h3><i class="fas fa-bullseye"></i> Objective</h3>
+            <p>
+                In the digital age, video content is king, but creating it requires time, skills, and expensive equipment. 
+                Our project bridges this gap by developing an automated pipeline that transforms simple text descriptions 
+                into high-definition video content using state-of-the-art Generative AI.
+            </p>
+        </div>
+
+        <div class="detail-card">
+            <h3><i class="fas fa-microchip"></i> Technology Stack</h3>
+            <ul class="tech-list">
+                <li><strong>AI Model:</strong> Google DeepMind's Veo (via Vertex AI)</li>
+                <li><strong>Backend:</strong> Python & Flask</li>
+                <li><strong>Database:</strong> SQLite (User Auth & History)</li>
+                <li><strong>Frontend:</strong> HTML5, CSS3, JavaScript</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="features-section">
+        <h3>Project Capabilities</h3>
+        <div class="feature-row">
+            <div class="feat-box">
+                <i class="fas fa-pen-fancy"></i>
+                <span>Text-to-Video</span>
+            </div>
+            <div class="feat-box">
+                <i class="fas fa-image"></i>
+                <span>Image-to-Video</span>
+            </div>
+            <div class="feat-box">
+                <i class="fas fa-bolt"></i>
+                <span>Fast Generation</span>
+            </div>
+            <div class="feat-box">
+                <i class="fas fa-download"></i>
+                <span>Direct Download</span>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

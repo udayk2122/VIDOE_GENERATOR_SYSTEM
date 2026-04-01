@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="generator-container fade-in-up">
+    <div class="generator-header">
+        <div class="icon-wrapper">
+            <i class="fas fa-wand-magic-sparkles"></i>
+        </div>
+        <h2>AI Video Studio</h2>
+        <p>Transform your text & images into cinematic reality.</p>
+    </div>
+
+    <div class="input-area">
+        <div class="input-group">
+            <label for="prompt"><i class="fas fa-pen-nib"></i> Describe your scene</label>
+            <input type="text" id="prompt" placeholder="e.g., A cyberpunk city in heavy rain, neon lights reflecting..." autocomplete="off">
+        </div>
+
+        <div class="action-row">
+            <div class="file-input-wrapper">
+                <input type="file" id="imageInput" accept="image/*">
+                <div class="file-custom-label">
+                    <i class="fas fa-image"></i> <span>Upload Reference Image (Optional)</span>
+                </div>
+            </div>
+
+            <button id="genBtn" class="btn-generate">
+                <span>Generate Video</span> <i class="fas fa-rocket"></i>
+            </button>
+        </div>
+    </div>
+
+    <div id="loader" class="loader-container">
+        <div class="spinner-box">
+            <div class="circle-border">
+                <div class="circle-core"></div>
+            </div>  
+        </div>
+        <p id="loadingText" class="pulse-text">Connecting to AI Brain...</p>
+    </div>
+
+    <div id="resultArea" class="result-container glass-card" style="display: none;">
+        <div class="result-header">
+            <h3><i class="fas fa-check-circle"></i> Your Masterpiece</h3>
+        </div>
+        <div class="video-wrapper">
+            <video id="videoPlayer" controls></video>
+        </div>
+        <br>
+        <a id="downloadLink" href="#" class="btn-download">
+            <i class="fas fa-download"></i> Download MP4
+        </a>
+    </div>
+</div>
+{% endblock %}

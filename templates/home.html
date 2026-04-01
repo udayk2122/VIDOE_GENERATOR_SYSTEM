@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="hero-section">
+    <div class="hero-content">
+        <h1>Turn Your Imagination into <br> <span class="highlight">Cinematic Reality</span></h1>
+        <p class="hero-desc">
+            Welcome to the future of video creation. Our advanced AI model interprets your text prompts 
+            and generates stunning, high-definition videos in seconds. No filming, no editing—just pure creativity.
+        </p>
+        <div class="hero-buttons">
+            <a href="{{ url_for('create') }}" class="btn btn-primary">Start Creating <i class="fas fa-arrow-right"></i></a>
+            <a href="#about" class="btn btn-secondary">Learn More</a>
+        </div>
+    </div>
+    
+</section>
+
+<section id="about" class="about-section">
+    <h2>Why Choose VideoGen?</h2>
+    <div class="features-grid">
+        <div class="feature-card">
+            <i class="fas fa-bolt"></i>
+            <h3>Fast Generation</h3>
+            <p>Get 1080p videos in under 60 seconds using Google's Veo model.</p>
+        </div>
+        <div class="feature-card">
+            <i class="fas fa-download"></i>
+            <h3>Direct Download</h3>
+            <p>Save your creations instantly to your device as MP4 files.</p>
+        </div>
+        <div class="feature-card">
+            <i class="fas fa-history"></i>
+            <h3>History Tracking</h3>
+            <p>We automatically save your generated videos so you never lose them.</p>
+        </div>
+    </div>
+</section>
+{% endblock %}

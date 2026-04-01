@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="generator-container fade-in-up auth-card">
+    <div class="generator-header">
+        <div class="icon-wrapper">
+            <i class="fas fa-user-plus"></i>
+        </div>
+        <h2>Join VideoGen</h2>
+        <p>Create your free account today.</p>
+    </div>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <div class="flash-messages">
+        {% for category, message in messages %}
+          <div class="alert alert-{{ category }}">
+              <i class="fas fa-exclamation-circle"></i> {{ message }}
+          </div>
+        {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+
+    <form action="{{ url_for('register') }}" method="POST">
+        <div class="input-area">
+            
+            <div class="auth-input-group">
+                <i class="fas fa-user input-icon"></i>
+                <input type="text" name="username" placeholder="Choose a Username" required autocomplete="off">
+            </div>
+            
+            <div class="auth-input-group">
+                <i class="fas fa-lock input-icon"></i>
+                <input type="password" name="password" placeholder="Choose a Password" required>
+            </div>
+            
+            <button type="submit" class="btn-generate full-width">
+                <span>Create Account</span> <i class="fas fa-rocket"></i>
+            </button>
+        </div>
+    </form>
+    
+    <div class="auth-footer">
+        <p>Already have an account? <a href="{{ url_for('login') }}" class="link-highlight">Login here</a></p>
+    </div>
+</div>
+{% endblock %}

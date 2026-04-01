@@ -1,0 +1,28 @@
+<nav class="navbar">
+    <div class="logo">
+        <i class="fas fa-video"></i> VideoGen AI
+    </div>
+    
+    <ul class="nav-links">
+        <li><a href="{{ url_for('home') }}">Home</a></li>
+        
+        {% if session.get('user_id') %}
+            <li><a href="{{ url_for('create') }}">Create</a></li>
+            <li><a href="{{ url_for('contact') }}">Team</a></li>
+            <li><a href="{{ url_for('logout') }}" class="btn-logout">Logout</a></li>
+        {% else %}
+            <li><a href="{{ url_for('login') }}">Login</a></li>
+            <li><a href="{{ url_for('register') }}" class="btn-register">Register</a></li>
+        {% endif %}
+
+        <li>
+            <label class="theme-switch">
+                <input type="checkbox" id="theme-toggle">
+                <span class="slider round">
+                    <i class="fas fa-sun sun-icon"></i>
+                    <i class="fas fa-moon moon-icon"></i>
+                </span>
+            </label>
+        </li>
+    </ul>
+</nav>
